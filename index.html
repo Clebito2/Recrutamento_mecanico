@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Divulgação de Vaga - Live Consultoria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. Núcleo da Identidade Visual (Brand Core) - Tokens Obrigatórios */
+        :root {
+            /* 1.1. Paleta de Cores */
+            --primary-bg: #06192a;
+            --card-bg: #0A243D;
+            --accent-color: #00e800;
+            --text-primary: #ffffff;
+            --text-muted: #cccccc;
+            --text-subtle: #a0a0a0;
+            --text-light-white: #E0E0E0; /* Novo tom de branco mais claro */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-glow: 0 0 8px rgba(0, 232, 0, 0.7);
+
+            /* 1.2. Tipografia */
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Merriweather', serif;
+            --font-size-base: 1.1rem;
+            --font-size-h3: 1.5rem;
+            --font-size-h2: clamp(2rem, 4vw, 2.5rem);
+            --font-size-h1: clamp(2.5rem, 5vw, 3rem);
+
+            /* 1.3. Espaçamento */
+            --space-sm: 1rem;   /* 16px */
+            --space-md: 2rem;   /* 32px */
+            --space-lg: 4rem;   /* 64px */
+            --space-xl: 6rem;   /* 96px */
+        }
+
+        /* Reset Global e Estilos Base */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding-top: 70px; /* Ajustado para o novo header */
+
+            /* 2.2. Textura de Fundo (Obrigatório) */
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+        }
+
+        /* 6. Padrões de Acessibilidade (a11y) - Foco Visível */
+        *:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* 3. Estrutura e Layout */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: var(--space-sm);
+            padding-right: var(--space-sm);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 3. Cabeçalho (Header) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px; /* Ajustado */
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            
+            /* Efeito de vidro com blur */
+            background-color: rgba(6, 25, 42, 0.8); /* --primary-bg com alfa */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        header .logo {
+            max-width: 50px; /* Ajustado para 50px */
+            height: 50px; /* Forçado 50px para ser um quadrado */
+            border-radius: 50%; /* 50% para um círculo perfeito */
+            object-fit: cover; /* Garante que a imagem preencha o círculo */
+        }
+
+        /* 3. Estrutura e Layout (main) */
+        main {
+            width: 100%;
+        }
+
+        /* Seção Hero (Título e Intro) */
+        .hero-section {
+            padding-top: var(--space-lg);
+            padding-bottom: var(--space-md);
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-h1);
+            font-weight: 700;
+            color: var(--accent-color); /* Destaque para o H1 principal */
+            margin-bottom: var(--space-sm);
+            line-height: 1.2;
+        }
+
+        .hero-section .subtitle {
+            font-size: var(--font-size-base);
+            color: var(--text-muted);
+            max-width: 70ch; /* Limite de caracteres por linha (UX) */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Seção de Conteúdo (Passos) */
+        .content-section {
+            padding-bottom: var(--space-lg);
+        }
+
+        .steps-grid {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        /* 4. Componentes - Card Padrão (.card) */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+        }
+
+        /* 4.1. Estados de Interação */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), var(--accent-glow);
+        }
+
+        /* Tipografia dentro dos Cards */
+        .card h3 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-h3);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .card h4 {
+            font-family: var(--font-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: var(--space-md);
+            margin-bottom: var(--space-sm);
+            border-left: 3px solid var(--accent-color);
+            padding-left: var(--space-sm);
+        }
+
+        /* Diretriz de UX: Usar --text-light-white para parágrafos e itens de lista padrão */
+        .card p,
+        .card li {
+            color: var(--text-light-white); /* Cor de texto padrão dos cards */
+            font-size: 1rem;
+            max-width: 70ch; /* Limite de caracteres por linha (UX) */
+        }
+
+        .card ul {
+            list-style-type: disc;
+            list-style-position: inside;
+            padding-left: var(--space-sm);
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        .card ul.nested-list {
+            list-style-type: circle; /* Style for nested list */
+            list-style-position: inside;
+            padding-left: var(--space-sm);
+            margin-top: 0.5rem;
+            display: grid;
+            gap: 0.25rem; /* Smaller gap */
+        }
+        
+        /* Bloco de Exemplo de Anúncio (Substituído <pre> por <div>) */
+        .anuncio-exemplo {
+            background-color: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            padding: var(--space-sm);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .anuncio-exemplo p, .anuncio-exemplo ul {
+            margin-bottom: var(--space-sm);
+            color: var(--text-muted); /* Garante que os <p> tenham a cor correta */
+        }
+        .anuncio-exemplo strong {
+            color: var(--text-light-white); /* Destaque maior para o negrito */
+            font-weight: 700;
+        }
+        .anuncio-exemplo ul {
+            list-style-type: none; /* Remove bullets */
+            padding-left: 0; /* Remove padding */
+            margin-bottom: var(--space-sm);
+        }
+        .anuncio-exemplo ul li {
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+        .anuncio-exemplo p:last-child {
+            margin-bottom: 0; /* Remove margem do último parágrafo */
+        }
+        /* Fim do Bloco de Exemplo */
+
+        /* Novos Estilos para Dicas e Explicações */
+        .tip-box, .explanation-box {
+            background-color: var(--primary-bg); /* Fundo sutilmente diferente */
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        
+        .tip-box h5, .explanation-box h5 {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-box h5::before {
+            content: '💡';
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .explanation-box h5::before {
+            content: 'ℹ️';
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .tip-box p, .tip-box li,
+        .explanation-box p, .explanation-box li {
+            color: var(--text-subtle); /* Mantém o tom mais sutil aqui */
+            font-size: 0.95rem;
+        }
+
+        .tip-box ul, .explanation-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: var(--space-sm);
+        }
+        
+        .tip-box ul li, .explanation-box ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tip-box ul li::before {
+            content: '✅'; /* Checkmark */
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        
+        .explanation-box ul li {
+            padding-left: 0; /* Não precisa de ícone em cada item */
+        }
+        
+        /* Novo Bloco de Ênfase Comportamental */
+        .behavior-focus-box {
+            background-color: var(--primary-bg);
+            border: 1px solid var(--accent-color); /* Borda sólida de destaque */
+            border-radius: 8px;
+            padding: var(--space-sm);
+            margin-top: var(--space-md);
+            box-shadow: var(--accent-glow); /* Brilho sutil */
+        }
+        
+        .behavior-focus-box h5 {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .behavior-focus-box h5::before {
+            content: '🎯'; /* Ícone de Alvo */
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .behavior-focus-box p, .behavior-focus-box li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .behavior-focus-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: var(--space-sm);
+        }
+        
+        .behavior-focus-box ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .behavior-focus-box ul li::before {
+            content: '→'; /* Seta simples */
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        /* Fim dos novos estilos */
+
+        /* Ajuste de espaçamento específico */
+        .card ul:first-of-type > li:first-child {
+            margin-top: var(--space-md); /* Espaço maior para a primeira li após o box */
+        }
+
+        /* 3. Rodapé (Footer) */
+        footer {
+            text-align: center;
+            padding: var(--space-md);
+            margin-top: var(--space-lg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            color: var(--text-subtle);
+            font-size: 0.9rem;
+        }
+
+        /* 5. Animações e Performance (.fade-in) */
+        
+        /* Define o estado inicial para o JS */
+        .fade-in {
+            opacity: 0;
+            /* A animação será aplicada pela classe 'is-visible' */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CLASSE FALTANTE: Aplica a animação quando o JS detecta a visibilidade */
+        .is-visible {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Estilos da Barra de Progresso */
+        .progress-bar-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px; /* Altura da barra */
+            background-color: var(--border-color); /* Fundo da barra */
+            z-index: 2000;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%; /* Começa em 0 */
+            background-color: var(--accent-color); /* Cor verde */
+            transition: width 0.1s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="pageProgressBar"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" 
+                 alt="Logo Live Consultoria" 
+                 class="logo"
+                 width="50" height="50"> </div>
+    </header>
+
+    <main>
+
+        <section class="hero-section" aria-labelledby="manual-title">
+            <div class="container">
+                <h1 id="manual-title" class="fade-in">Manual Prático: Como Divulgar Vaga de Mecânico</h1>
+                <p class="subtitle fade-in">
+                    Um guia passo a passo para leigos: como atrair mecânicos qualificados, técnicos e honestos para sua oficina.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" aria-label="Guia Passo a Passo">
+            <div class="container">
+                <div class="steps-grid">
+
+                    <article class="card fade-in" aria-labelledby="passo1-title">
+                        <h3 id="passo1-title">Passo 1: Análise Preliminar e Definição Técnica</h3>
+                        
+                        <h4>Objetivo</h4>
+                        <p>Diferente de vendas, na mecânica o "achismo" custa motor fundido. Defina se você precisa de um "Clínico Geral" ou de um "Cirurgião Especialista".</p>
+                        
+                        <h4>Ações Detalhadas</h4>
+
+                        <div class="behavior-focus-box">
+                            <h5>🎯 Foco no Perfil (Diagnóstico vs. Execução)</h5>
+                            <ul>
+                                <li>
+                                    <strong>O Diagnostador:</strong> É o profissional que pensa, usa o scanner, lê esquema elétrico e descobre o defeito. Geralmente mais caro e mais lento na execução braçal.
+                                </li>
+                                <li>
+                                    <strong>O Executor (Produtividade):</strong> É o profissional ágil em trocar peças (freio, suspensão, óleo) e fazer revisões, mas pode travar em problemas eletrônicos complexos.
+                                </li>
+                                <li>
+                                    <em>Qual deles sua oficina precisa mais hoje para girar o pátio?</em>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <ul>
+                            <li>Consulte o Chefe de Oficina: Não adianta o RH contratar se o chefe da oficina não aprova a técnica.</li>
+                            <li>Estabeleça critérios de filtragem rígidos:
+                                <ul>
+                                    <li><strong>Obrigatório (Mínimo):</strong> CNH B (para testar carros), experiência com Scanner X ou Y, Ferramentas próprias (se for a política).</li>
+                                    <li><strong>Desejável (Diferencial):</strong> Cursos no SENAI, Especialização em Câmbio Automático, Ar Condicionado ou Injeção Direta.</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <div class="explanation-box">
+                            <h5>Explicando Termos para o Anúncio</h5>
+                            <ul>
+                                <li><strong>Scanner/Rasther:</strong> Aparelho de diagnóstico eletrônico. Pedir conhecimento nisso filtra profissionais desatualizados.</li>
+                                <li><strong>Osciloscópio:</strong> Ferramenta avançada de diagnóstico. Se sua oficina usa, destaque! Atrai a elite dos mecânicos.</li>
+                                <li><strong>Multimarcas vs. Especializada:</strong> Deixe claro se ele vai mexer só em Honda/Toyota ou se vai pegar de Fiat 147 a BMW.</li>
+                            </ul>
+                        </div>
+                        
+                        <h4>Dicas de Integração de Insights</h4>
+                        <p>Bons mecânicos valorizam <strong>estrutura</strong>. Se sua oficina tem elevadores novos, ferramentas especiais e ambiente limpo, isso atrai mais que apenas salário. O mecânico foge de oficina "bagunçada" onde ele perde ferramenta.</p>
+                    </article>
+
+                    <article class="card fade-in" aria-labelledby="passo2-title">
+                        <h3 id="passo2-title">Passo 2: O Que o Mecânico Realmente Quer?</h3>
+                        
+                        <h4>Objetivo</h4>
+                        <p>O mercado de mecânicos está escasso. Para atrair, você precisa oferecer o que eles valorizam.</p>
+                        
+                        <h4>Ações Detalhadas</h4>
+                        <ul>
+                            <li><strong>Ferramental:</strong> A oficina fornece carrinho completo ou ele traz o dele? (Isso muda o salário).</li>
+                            <li><strong>Tipo de Serviço:</strong> Ele vai pegar "bucha" (carros muito velhos/problemáticos) ou revisões padrão? Seja honesto.</li>
+                            <li><strong>Ambiente:</strong> Oficinas organizadas, com EPIs e limpeza retêm talentos.</li>
+                        </ul>
+
+                        <div class="tip-box">
+                            <h5>Dica de Credibilidade</h5>
+                            <p>No anúncio, coloque fotos da oficina limpa e organizada. Mecânicos sérios têm orgulho da profissão e preferem ambientes profissionais.</p>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in" aria-labelledby="passo3-title">
+                        <h3 id="passo3-title">Passo 3: Estruturação do Conteúdo do Anúncio</h3>
+                        
+                        <h4>Objetivo</h4>
+                        <p>Falar a língua da graxa, mas com profissionalismo.</p>
+
+                        <div class="tip-box">
+                            <h5>Sugestões de Preenchimento (Copie e Adapte)</h5>
+                            <ul>
+                                <li>
+                                    <strong>Título:</strong> Especifique a área.
+                                    <p>Ex.: "Mecânico de Suspensão e Freios", "Técnico em Injeção Eletrônica", "Mecânico Geral (Multimarcas)".</p>
+                                </li>
+                                <li>
+                                    <strong>Responsabilidades (Mão na Massa):</strong>
+                                    <p>Ex.: "Realizar diagnósticos via Scanner", "Executar troca de correias dentadas", "Fazer alinhamento e balanceamento", "Manter o box de trabalho limpo e organizado".</p>
+                                </li>
+                                <li>
+                                    <strong>Requisitos (Técnicos):</strong>
+                                    <p>Ex.: "CNH B Ativa (Obrigatório)", "Experiência de 3 anos em carteira", "Saber utilizar Osciloscópio é um diferencial".</p>
+                                </li>
+                                <li>
+                                    <strong>Condições:</strong> Seja transparente sobre a remuneração.
+                                    <p>Ex.: "Salário Fixo + Comissão por produtividade", "Adicional de Insalubridade", "Uniforme lavado pela empresa".</p>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="behavior-focus-box">
+                            <h5>🎯 Foco no Comportamental (Obrigatório)</h5>
+                            <ul>
+                                <li>
+                                    <strong>Honestidade e Transparência:</strong> Essencial. O mecânico é a confiança da oficina perante o cliente.
+                                    <p>Ex.: "Buscamos profissional transparente, que não inventa defeito e zela pelo carro do cliente como se fosse dele."</p>
+                                </li>
+                                <li>
+                                    <strong>Organização (5S):</strong>
+                                    <p>Ex.: "Indispensável manter ferramentas limpas e organizadas ao final do dia."</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in" aria-labelledby="passo4-title">
+                        <h3 id="passo4-title">Passo 4: Otimização e Divulgação</h3>
+                        
+                        <h4>Objetivo</h4>
+                        <p>Mecânicos nem sempre estão no LinkedIn. Vá onde eles estão.</p>
+                        
+                        <h4>Ações Detalhadas</h4>
+                        <ul>
+                            <li><strong>Palavras-chave:</strong> "Oficina Mecânica", "Automotivo", "Manutenção", "Autocenter".</li>
+                            <li><strong>Canais de Divulgação:</strong>
+                                <ul class="nested-list">
+                                    <li>Grupos de Facebook de Mecânicos da região.</li>
+                                    <li>Status de WhatsApp (peça para seus fornecedores de peças divulgarem, eles conhecem todo mundo).</li>
+                                    <li>Instagram da Oficina (com foto do pátio cheio).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Simplifique a candidatura:</strong> Mecânicos preferem mandar um áudio ou foto do currículo no WhatsApp do que preencher formulários longos na Gupy.</li>
+                        </ul>
+                    </article>
+
+                    <article class="card fade-in" aria-labelledby="passo5-title">
+                        <h3 id="passo5-title">Passo 5: Revisão e Monitoramento</h3>
+                        
+                        <h4>Objetivo</h4>
+                        <p>Verificar se está atraindo profissionais ou apenas "trocadores de peça".</p>
+                        
+                        <h4>Ações Detalhadas</h4>
+                        <ul>
+                            <li>Se aparecerem candidatos sem CNH ou sem experiência básica, reforce os "Requisitos Obrigatórios" em negrito.</li>
+                            <li>Se não aparecer ninguém, verifique se seu salário fixo está compatível com o mercado local. Bons mecânicos são disputados.</li>
+                        </ul>
+                        
+                        <div class="tip-box">
+                            <h5>O Teste Real</h5>
+                            <p>No anúncio, avise que haverá teste prático. Isso já afasta os aventureiros que mentem no currículo.</p>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in" aria-labelledby="exemplo-title">
+                        <h3 id="exemplo-title">Exemplo de Anúncio Integrado (Modelo)</h3>
+                        <div class="anuncio-exemplo">
+                            <p><strong>Vaga: Mecânico Automotivo (Foco em Suspensão e Freios)</strong></p>
+                            
+                            <p><strong>Sobre a Oficina:</strong><br>
+                            A [Nome da Oficina] atua há 15 anos em [Cidade], sendo referência em honestidade e qualidade técnica. Temos estrutura moderna, scanners atualizados e ambiente organizado.</p>
+                            
+                            <p><strong>O dia a dia (Responsabilidades):</strong></p>
+                            <ul>
+                                <li>- Realizar diagnósticos de suspensão, freios e revisão básica.</li>
+                                <li>- Executar trocas de óleo, filtros e fluidos seguindo manual.</li>
+                                <li>- Testar os veículos na rua para identificar ruídos (teste de rodagem).</li>
+                                <li>- Manter o box e o carrinho de ferramentas limpos e organizados (Padrão 5S).</li>
+                            </ul>
+                            
+                            <p><strong>O que buscamos (Requisitos Obrigatórios):</strong></p>
+                            <ul>
+                                <li>- CNH B válida e ativa (Indispensável).</li>
+                                <li>- Experiência comprovada de 2 anos em oficina multimarcas.</li>
+                                <li>- Conhecimento básico em diagnóstico eletrônico (Scanner).</li>
+                                <li>- Pontualidade e compromisso com a verdade.</li>
+                            </ul>
+                            
+                            <p><strong>Diferenciais (Será um plus):</strong></p>
+                            <ul>
+                                <li>- Curso de mecânica SENAI.</li>
+                                <li>- Experiência com Alinhamento 3D.</li>
+                            </ul>
+                            
+                            <p><strong>O que oferecemos:</strong></p>
+                            <ul>
+                                <li>- Salário Fixo (Compatível com mercado) + Insalubridade.</li>
+                                <li>- Comissão por produtividade (após período de experiência).</li>
+                                <li>- Horário: Seg a Sex (08h às 18h) e Sáb (08h às 12h).</li>
+                                <li>- Uniforme e EPIs completos fornecidos pela empresa.</li>
+                                <li>- Cozinha no local e Vale Transporte.</li>
+                            </ul>
+                            
+                            <p><strong>Processo Seletivo:</strong></p>
+                            <ul>
+                                <li>1. Envio de Currículo/Conversa WhatsApp</li>
+                                <li>2. Entrevista Presencial</li>
+                                <li>3. Teste Prático (Diagnóstico em veículo no pátio)</li>
+                            </ul>
+                            
+                            <p><strong>Envie seu CV ou áudio contando sua experiência para o WhatsApp (XX) 99999-9999.</strong></p>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in" aria-labelledby="conclusao-title">
+                        <h3 id="conclusao-title">Conclusão: Mecânico Bom é Investimento</h3>
+                        <p>Um anúncio bem feito filtra quem não tem capricho e atrai quem busca uma oficina séria para trabalhar. Lembre-se: o mecânico é quem coloca a mão no bem mais valioso do seu cliente. Contrate com critério.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Live Consultoria. Todos os direitos reservados.</p>
+            <p>Desenvolvido por Cléber Donato</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Animação Fade-in ---
+            const targets = document.querySelectorAll('.fade-in');
+            const options = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const callback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(callback, options);
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+
+            // --- Barra de Progresso ---
+            const progressBar = document.getElementById('pageProgressBar');
+            const updateProgressBar = () => {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                
+                // Evita divisão por zero se o conteúdo for menor que a tela
+                if (scrollHeight <= 0) {
+                    progressBar.style.width = '0%';
+                    return;
+                }
+
+                const scrolled = (scrollTop / scrollHeight) * 100;
+                progressBar.style.width = scrolled + "%";
+            };
+
+            // Adiciona o listener de scroll
+            window.addEventListener('scroll', updateProgressBar);
+            
+            // Chama uma vez no carregamento para o caso da página carregar no meio
+            updateProgressBar(); 
+        });
+    </script>
+
+</body>
+</html>
